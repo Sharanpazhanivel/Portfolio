@@ -6,9 +6,9 @@ import { MagneticButton } from './MagneticButton';
 export function Resume() {
   // The PDF file should be placed in the /public folder
   // It will be served from the root path in production
-  const RESUME_FILENAME = 'Sharan-Pazhanivel-Resume (2).pdf';
+  const RESUME_FILENAME = 'Resume_Sharan.pdf';
   const RESUME_PATH = `/${encodeURIComponent(RESUME_FILENAME)}`;
-  const RESUME_VIEW_URL = 'https://drive.google.com/file/d/1vBKACOfIpyqNqK5Hudr92uWKo-hnri_J/view?usp=sharing';
+  const RESUME_VIEW_URL = 'https://drive.google.com/file/d/1Xyi6f2fyBf6iZsmH4-Eebfrf0khzQSaT/view?usp=sharing';
 
   const handleDownload = () => {
     // Open in new tab - browser will display the PDF
@@ -67,7 +67,7 @@ export function Resume() {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="flex-1 text-center md:text-left"
             >
-              <h3 className="text-2xl mb-3">Sharan_Pazhanivel_Resume.pdf</h3>
+              <h3 className="text-2xl mb-3">{RESUME_FILENAME}</h3>
               <p className="text-zinc-400 mb-6 leading-relaxed">
                 Comprehensive overview of my professional experience, technical skills, education,
                 and certifications. Updated January 2026.

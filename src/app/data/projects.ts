@@ -1,5 +1,6 @@
 // Placeholder image - replace with actual project images
-const voiceCloningImage = 'https://images.unsplash.com/photo-1589254065878-42c9da997008?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx2b2ljZSUyMHJlY29yZGluZyUyMG1pY3JvcGhvbmV8ZW58MXx8fHwxNzY3ODQ0NTAyfDA&ixlib=rb-4.1.0&q=80&w=1080';
+const ragFrameworkImage = 'https://images.unsplash.com/photo-1589254065878-42c9da997008?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx2b2ljZSUyMHJlY29yZGluZyUyMG1pY3JvcGhvbmV8ZW58MXx8fHwxNzY3ODQ0NTAyfDA&ixlib=rb-4.1.0&q=80&w=1080';
+const aiCallCenterImage = 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjYWxsJTIwY2VudGVyJTIwdGVjaG5vbG9neXxlbnwxfHx8fDE3Njc4MjU3MTR8MA&ixlib=rb-4.1.0&q=80&w=1080';
 
 export interface Project {
   id: number;
@@ -25,43 +26,43 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 1,
-    title: 'Real time voice cloning',
-    tagline: 'Real-time data visualization platform for modern businesses',
-    description: 'Developed an end-to-end voice cloning system using GE2E speaker encoder, FastSpeech2 synthesizer, and HiFi-GAN vocoder',
-    image: voiceCloningImage,
-    tags: ['PyTorch', 'Deep Learning', 'Transformers', 'GANs', 'Audio Processing', 'Speech Synthesis', 'Contrastive Learning', 'Model Optimization', 'Real-Time Inference'],
+    title: 'Multi-Index RAG– Agentic AI Retrieval Framework',
+    tagline: 'Intelligent multi-index retrieval system for scalable agentic AI applications',
+    description: 'Built a flexible Agentic AI retrieval framework using LangChain to route queries across BM25, dense vector, SQL, and code indexes with contextual bandit-based optimization',
+    image: ragFrameworkImage,
+    tags: ['LangChain', 'RAG', 'Agentic AI', 'BM25', 'Vector Search', 'SQL', 'Contextual Bandits', 'LinUCB', 'REINFORCE', 'REST APIs', 'Information Retrieval', 'Evaluation Pipelines'],
     github: 'https://github.com',
     live: 'https://example.com',
-    overview: 'An end-to-end deep learning system that clones human voices with high fidelity and minimal latency. The system takes a few seconds of reference audio from any speaker and generates natural-sounding speech in that person\'s voice from arbitrary text input. Built using a three-stage neural pipeline—speaker encoding, speech synthesis, and vocoding—the system processes audio in real-time, achieving sub-100ms inference latency. Trained on 26,000+ utterances from the VCTK dataset with precise phoneme-level alignment, this project demonstrates production-ready performance suitable for interactive applications like virtual assistants, audiobook narration, and real-time voice conversion.',
+    overview: 'A highly flexible and scalable multi-index retrieval framework designed for agentic AI systems that need to dynamically choose the best retrieval strategy per query. Instead of relying on a static retrieval pipeline, this system uses LangChain-based orchestration to intelligently route user queries across sparse lexical search (BM25), dense vector retrieval, SQL databases, and code indexes. The routing decision is formulated as a sequential decision problem and optimized using contextual bandits such as LinUCB and REINFORCE, balancing retrieval quality against compute cost. The framework improved Hit@5 by approximately 10–15% and reduced latency by 20–30% over static baselines, while exposing retrieval services through RESTful APIs and modular evaluation pipelines for rapid experimentation and production deployment.',
     sections: [
       {
         title: 'The Challenge',
-        content: 'Existing voice cloning systems struggled with two critical issues: achieving natural-sounding speech quality while maintaining real-time performance for production deployment. Traditional systems either produced robotic-sounding output or required several seconds of processing time per utterance, making them impractical for interactive applications. Additionally, capturing and preserving unique speaker characteristics from limited reference audio samples remained a significant technical hurdle..',
+        content: 'Modern RAG systems often rely on a single retrieval method or a fixed retrieval stack, which creates major inefficiencies when handling diverse query types. Semantic questions may benefit from dense vector search, keyword-heavy queries perform better with BM25, structured requests require SQL access, and code-related prompts need specialized code indexes. Static retrieval pipelines frequently over-compute, increase latency, and fail to consistently return the most relevant results. The challenge was to build a retrieval system that could intelligently adapt its strategy per query while optimizing both answer quality and infrastructure cost.',
       },
       {
         title: 'The Solution',
-        content: 'Designed a three-stage neural architecture combining state-of-the-art models: a GE2E (Generalized End-to-End) speaker encoder for extracting robust speaker embeddings, FastSpeech2 synthesizer for generating mel-spectrograms with precise prosody control, and HiFi-GAN vocoder for high-fidelity audio reconstruction. Implemented contrastive learning to improve speaker similarity, sequence-to-sequence modeling for natural speech patterns, and adversarial training to enhance audio quality. Processed the extensive VCTK dataset (26,000+ utterances) with Montreal Forced Aligner (MFA) to ensure accurate phoneme-level alignment.',
+        content: 'Designed a multi-index Agentic AI retrieval framework using LangChain to orchestrate dynamic routing across BM25, dense vector, SQL, and code retrieval backends. Instead of hardcoding retrieval rules, modeled query routing as a sequential decision problem and applied contextual bandit approaches—including LinUCB and REINFORCE—to learn which retrieval path yields the best tradeoff between relevance and efficiency. Built the framework to be modular and extensible, allowing rapid experimentation with new routing policies, retrieval combinations, and evaluation metrics while serving results through production-ready RESTful APIs.',
       },
       {
         title: 'Technical Implementation',
-        content: '• Speaker Encoding: Built GE2E encoder generating 256-dimensional embeddings using contrastive loss to maximize inter-speaker variance while minimizing intra-speaker variance\n\n• Speech Synthesis: Implemented FastSpeech2 with variance adaptors for duration, pitch, and energy prediction, enabling non-autoregressive parallel generation\n\n• Vocoding: Deployed HiFi-GAN with multi-period and multi-scale discriminators for realistic waveform generation\n\n• Pipeline Optimization: Applied mixed-precision training, model quantization, and efficient batching strategies using PyTorch to minimize inference latency\n\n• Data Processing: Utilized MFA for precise phoneme-audio alignment across 26K+ VCTK utterances, creating robust training data for all pipeline stages',
+        content: '• Multi-Index Retrieval: Integrated heterogeneous retrieval backends including BM25 for lexical matching, dense vector search for semantic retrieval, SQL querying for structured data, and code indexes for developer-focused prompts\n\n• Agentic Routing Layer: Used LangChain to build a routing controller that selects retrieval strategies dynamically based on query features and context\n\n• Sequential Decision Optimization: Framed retrieval selection as a contextual bandit problem and implemented LinUCB and REINFORCE-based policies to optimize relevance vs. compute cost\n\n• Performance Engineering: Reduced end-to-end latency through lightweight routing heuristics, selective index invocation, and efficient backend orchestration\n\n• API Infrastructure: Exposed retrieval capabilities via RESTful APIs for easy integration with downstream LLM agents and production applications\n\n• Evaluation Framework: Built modular evaluation pipelines to benchmark routing policies across Hit@K, latency, cost, and retrieval consistency, enabling rapid experimentation and ablation testing',
       },
       {
         title: 'Results & Impact',
-        content: 'Achieved sub-100ms inference latency with 10× real-time throughput, making the system viable for interactive applications like virtual assistants and real-time dubbing. The 256-dimensional speaker embeddings successfully captured unique voice characteristics from just seconds of reference audio. The complete pipeline demonstrated production-ready performance while maintaining high-fidelity, natural-sounding speech output. This architecture provides a scalable foundation for commercial voice cloning applications requiring both quality and speed.',
+        content: 'The adaptive retrieval framework delivered a measurable improvement over static baselines, increasing Hit@5 by approximately 10–15% while reducing latency by 20–30%. By dynamically choosing the most appropriate retrieval index per query, the system improved both answer relevance and computational efficiency, making it well-suited for real-world agentic AI workloads. The modular architecture and evaluation tooling enabled fast iteration across routing strategies, creating a strong foundation for production-grade RAG systems that must balance retrieval quality, speed, and cost at scale.',
       },
     ],
     gallery: [
-      voiceCloningImage,
-      'https://images.unsplash.com/photo-1737703638422-2cfa152cdcb7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhbmFseXRpY3MlMjBjaGFydHMlMjBncmFwaHN8ZW58MXx8fHwxNzY3ODI1NzE0fDA&ixlib=rb-4.1.0&q=80&w=1080',
-      'https://images.unsplash.com/photo-1719938073286-437141b562e9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3ZWIlMjBhcHBsaWNhdGlvbiUyMGludGVyZmFjZXxlbnwxfHx8fDE3Njc4MzU5NTF8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      'https://images.unsplash.com/photo-1753998943619-b9cd910887e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb2RlJTIwZWRpdG9yJTIwc2NyZWVufGVufDF8fHx8MTc2NzcyMjEzM3ww&ixlib=rb-4.1.0&q=80&w=1080',
+      ragFrameworkImage,
+      'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWNoaW5lJTIwbGVhcm5pbmclMjBkYXRhfGVufDF8fHx8MTc2NzgyNTcxNHww&ixlib=rb-4.1.0&q=80&w=1080',
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkYXRhJTIwdmlzdWFsaXphdGlvbiUyMGRhc2hib2FyZHxlbnwxfHx8fDE3Njc4MjU3MTR8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      'https://images.unsplash.com/photo-1516116216624-53e697fedbea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb2RlJTIwc2NyZWVufGVufDF8fHx8MTc2NzcyMjEzM3ww&ixlib=rb-4.1.0&q=80&w=1080',
     ],
     stats: [
-      { label: 'Inference Latency', value: '<100ms' },
-      { label: 'Voice Similarty Score', value: '93%' },
-      { label: 'Audio Samples', value: '26K+' },
-      { label: 'Neural Pipeline', value: '3-Stage' },
+      { label: 'Hit@5 Improvement', value: '+10–15%' },
+      { label: 'Latency Reduction', value: '20–30%' },
+      { label: 'Retrieval Indexes', value: '4 Types' },
+      { label: 'Routing Policy', value: 'Bandit-Based' },
     ],
   },
   {
@@ -103,45 +104,48 @@ export const projects: Project[] = [
       { label: 'Patient Clusters', value: '5' },
     ],
   },
-  {
-    id: 3,
-    title: 'Image Diffusion for Synthetic Data Generation',
-    tagline: 'DDPM-based generative AI for high-quality synthetic flower images',
-    description: 'Implemented Denoising Diffusion Probabilistic Models with attention-enhanced U-Net to generate photorealistic synthetic images for data augmentation',
-    image: 'https://images.unsplash.com/photo-1606603008291-5ffa9b830df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxBSSUyMGdlbmVyYXRlZCUyMGZsb3dlcnMlMjBhcnRpc3RpY3xlbnwxfHx8fDE3Njc4NDQ3NDh8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
-    tags: ['PyTorch', 'Deep Learning', 'Diffusion Models', 'Generative AI', 'Computer Vision', 'U-Net', 'Attention Mechanisms', 'Image Processing', 'Data Augmentation', 'Streamlit'],
-    github: 'https://github.com',
-    live: 'https://example.com',
-    overview: 'A generative AI project implementing Denoising Diffusion Probabilistic Models (DDPM) to create high-quality synthetic images for data augmentation. Built on the Oxford Flowers dataset, this system generates photorealistic flower images that expand limited training datasets without manual collection or labeling. The attention-enhanced U-Net architecture with optimized β scheduling and sinusoidal positional embeddings produces diverse, high-fidelity synthetic samples that improved downstream classification tasks by 17%. Deployed through an interactive Streamlit interface, the pipeline enables on-demand synthetic data generation, reducing dataset collection costs by 78% while maintaining image quality and diversity essential for robust computer vision models.',
-    sections: [
-      {
-        title: 'The Challenge',
-        content: 'Computer vision models require large, diverse datasets for optimal performance, but collecting and labeling thousands of high-quality images is expensive, time-consuming, and often impractical—especially for rare classes or specialized domains like botanical classification. The Oxford Flowers dataset, while valuable, had limited samples per species, leading to overfitting and poor generalization in classification models. Traditional data augmentation techniques (rotation, flipping, cropping) provided minimal diversity. The challenge was to generate photorealistic, diverse synthetic flower images that could effectively augment the training dataset, reduce data collection costs, and improve model performance without introducing artifacts or unrealistic samples that could degrade classifier accuracy.',
-      },
-      {
-        title: 'The Solution',
-        content: 'Implemented a complete Denoising Diffusion Probabilistic Model (DDPM) pipeline using an attention-enhanced U-Net architecture capable of generating high-quality synthetic flower images. The diffusion model learns to reverse a gradual noising process, enabling it to generate diverse, realistic samples from random noise. Enhanced the base U-Net with self-attention mechanisms to capture long-range dependencies and fine-grained floral details crucial for botanical realism. Optimized the training process with carefully tuned β scheduling (controlling noise levels across diffusion steps) and sinusoidal positional embeddings for temporal awareness. This optimization reduced reconstruction error by 21%, ensuring generated images closely matched real data distribution. Deployed an accessible Streamlit web interface allowing users to generate synthetic samples on-demand, successfully reducing dataset collection requirements by 78% while boosting downstream defect classification accuracy by 17%.',
-      },
-      {
-        title: 'Technical Implementation',
-        content: '• Model Architecture: Built attention-enhanced U-Net with encoder-decoder structure for noise prediction, integrated multi-head self-attention layers to capture spatial relationships and fine details, implemented residual connections and normalization for stable training\n\n• Diffusion Process: Designed forward diffusion process with Gaussian noise injection over T timesteps, implemented reverse diffusion for iterative denoising from pure noise to realistic images, applied β scheduling (variance schedule) to control noise levels and improve sample quality\n\n• Training Optimization: Utilized sinusoidal positional embeddings to encode timestep information, optimized loss function balancing reconstruction fidelity and generation diversity, reduced reconstruction error by 21% through hyperparameter tuning and architectural improvements\n\n• Data Pipeline: Preprocessed Oxford Flowers dataset with normalization and augmentation, implemented efficient data loading and batching for GPU training, validated generated samples using FID (Fréchet Inception Distance) and visual inspection\n\n• Deployment: Built Streamlit web application for interactive synthetic image generation, enabled user-controlled sampling with adjustable parameters (number of images, diffusion steps), integrated generated synthetic data into downstream classification pipeline\n\n• Validation: Tested synthetic data quality by training defect classification models, achieving 17% accuracy improvement with augmented dataset',
-      },
-      {
-        title: 'Results & Impact',
-        content: 'Successfully generated photorealistic synthetic flower images that expanded training datasets by 78%, dramatically reducing data collection costs and labeling effort. The 21% reduction in reconstruction error ensured high-fidelity outputs that maintained botanical accuracy and visual realism. Most significantly, integrating synthetic samples into downstream defect classification tasks improved model accuracy by 17%, demonstrating that generated images effectively enhanced model generalization and robustness. The deployed Streamlit pipeline provides researchers and practitioners an accessible tool for on-demand synthetic data generation, democratizing access to high-quality training data. This project showcases the practical value of diffusion models beyond creative applications—proving their effectiveness for serious data augmentation challenges in computer vision and industrial quality control scenarios.',
-      },
-    ],
-    gallery: [
-      'https://images.unsplash.com/photo-1606603008291-5ffa9b830df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxBSSUyMGdlbmVyYXRlZCUyMGZsb3dlcnMlMjBhcnRpc3RpY3xlbnwxfHx8fDE3Njc4NDQ3NDh8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
-      'https://images.unsplash.com/photo-1719938073286-437141b562e9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3ZWIlMjBhcHBsaWNhdGlvbiUyMGludGVyZmFjZXxlbnwxfHx8fDE3Njc4MzU5NTF8MA&ixlib=rb-4.1.0&q=80&w=1080',
-    ],
-    stats: [
-      { label: 'Reconstruction Error', value: '21% ↓' },
-      { label: 'Dataset Cost Savings', value: '78%' },
-      { label: 'Classification Accuracy', value: '17% ↑' },
-      { label: 'Flower Categories', value: '102' },
-    ],
-  },
+  
+    {
+      id: 3,
+      title: 'AI Call Center with Real-Time Voice Cloning',
+      tagline: 'Production-grade real-time conversational AI platform for human-like voice interactions',
+      description: 'Built an end-to-end AI call center system integrating ASR, LLM dialogue management, and neural TTS with real-time voice cloning, achieving <100ms response latency and 10× real-time throughput',
+      image: aiCallCenterImage,
+      tags: ['ASR', 'LLM', 'OpenAI API', 'Prompt Engineering', 'PyTorch', 'FastSpeech2', 'HiFi-GAN', 'GE2E', 'Voice Cloning', 'Speech Synthesis', 'Streaming APIs', 'Docker', 'Real-Time Inference', 'Conversational AI'],
+      github: 'https://github.com',
+      live: 'https://example.com',
+      overview: 'A production-grade conversational AI platform built to simulate human-like call center interactions in real time. The system combines automatic speech recognition (ASR), LLM-powered dialogue management using the OpenAI API, and neural text-to-speech with real-time voice cloning into a unified low-latency pipeline. Designed for seamless user experience, the platform processes spoken input, generates context-aware responses, and returns natural-sounding synthesized speech in a cloned voice with end-to-end latency under 100ms. Back-end inference services were built with streaming APIs and optimized for 10× real-time throughput, then containerized with Docker for scalable deployment. Systematic error analysis across ASR, LLM, and TTS stages further improved reliability and response quality, making the platform suitable for real-world voice automation and AI customer support applications.',
+      sections: [
+        {
+          title: 'The Challenge',
+          content: 'Traditional call center automation systems often feel robotic, suffer from noticeable latency, and break down when speech recognition, language understanding, or speech synthesis fails in sequence. Building a truly human-like AI call experience required solving multiple hard problems simultaneously: low-latency speech recognition, context-aware conversational reasoning, natural response generation, and high-fidelity speech synthesis in a personalized cloned voice. The challenge was not only achieving strong individual model performance, but integrating these components into a single production-grade real-time pipeline with robust user experience under real-world conditions.',
+        },
+        {
+          title: 'The Solution',
+          content: 'Designed and implemented a unified conversational AI architecture that combines ASR, LLM dialogue management, and neural TTS with voice cloning into a tightly optimized real-time system. Used OpenAI API–based LLM orchestration with targeted prompt engineering to generate contextually appropriate responses, then synthesized speech using a GE2E speaker encoder, FastSpeech2 acoustic model, and HiFi-GAN vocoder for natural, personalized audio output. Built streaming back-end inference services to minimize response delays, containerized the platform with Docker for scalable deployment, and conducted systematic error analysis across ASR, LLM, and TTS failure modes to improve robustness and overall user experience quality.',
+        },
+        {
+          title: 'Technical Implementation',
+          content: '• Speech Recognition Pipeline: Integrated ASR to transcribe live user speech with low latency, enabling continuous conversational turn-taking in real time\n\n• Dialogue Management: Built LLM-based response generation using the OpenAI API with prompt engineering for contextual, coherent, and task-oriented call center interactions\n\n• Real-Time Voice Cloning: Implemented a neural TTS stack using GE2E speaker embeddings, FastSpeech2 spectrogram synthesis, and HiFi-GAN waveform generation for personalized, natural-sounding responses\n\n• Streaming Inference Services: Developed back-end inference services with streaming APIs to reduce end-to-end response delay and support fluid voice interactions\n\n• Performance Optimization: Tuned model serving and pipeline orchestration to achieve <100ms end-to-end latency and 10× real-time throughput for production-grade responsiveness\n\n• Deployment & Reliability: Containerized the full system with Docker and performed structured error analysis across ASR, LLM, and TTS components to identify bottlenecks, reduce failure cascades, and improve UX quality',
+        },
+        {
+          title: 'Results & Impact',
+          content: 'The platform achieved under 100ms end-to-end response time while sustaining 10× real-time throughput, enabling natural-feeling, low-latency voice conversations suitable for AI call center scenarios. By combining speech recognition, LLM reasoning, and high-fidelity neural speech synthesis in a single production-oriented architecture, the system delivered a significantly more human-like user experience than traditional voice bots. The systematic cross-component error analysis improved reliability across the entire pipeline, making the platform a strong foundation for scalable customer support automation, virtual agents, and real-time voice AI products.',
+        },
+      ],
+      gallery: [
+        aiCallCenterImage,
+        'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjYWxsJTIwY2VudGVyJTIwdGVjaG5vbG9neXxlbnwxfHx8fDE3Njc4MjU3MTR8MA&ixlib=rb-4.1.0&q=80&w=1080',
+        'https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhaSUyMGRhc2hib2FyZHxlbnwxfHx8fDE3Njc4MjU3MTR8MA&ixlib=rb-4.1.0&q=80&w=1080',
+        'https://images.unsplash.com/photo-1516116216624-53e697fedbea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb2RlJTIwc2NyZWVufGVufDF8fHx8MTc2NzcyMjEzM3ww&ixlib=rb-4.1.0&q=80&w=1080',
+      ],
+      stats: [
+        { label: 'Response Latency', value: '<100ms' },
+        { label: 'Throughput', value: '10× Real-Time' },
+        { label: 'AI Pipeline', value: 'ASR + LLM + TTS' },
+        { label: 'Deployment', value: 'Dockerized' },
+      ],
+    },
   {
     id: 4,
     title: 'Global Stock Index Prediction and Volatility Analysis',

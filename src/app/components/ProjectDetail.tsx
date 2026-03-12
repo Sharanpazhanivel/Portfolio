@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ExternalLink, Github, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Project } from '../data/projects';
@@ -79,33 +79,6 @@ export function ProjectDetail({ project, onClose }: ProjectDetailProps) {
 
       {/* Main Content */}
       <div className="max-w-5xl mx-auto px-6 py-16 md:py-24">
-        {/* Quick Actions */}
-        <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.4, duration: 0.6 }}
-          className="flex flex-wrap items-center gap-4 mb-16"
-        >
-          <a
-            href={project.live}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-6 py-3 bg-white text-black rounded-lg hover:bg-zinc-200 transition-colors"
-          >
-            <ExternalLink size={20} />
-            <span>View Live Demo</span>
-          </a>
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-6 py-3 bg-zinc-900 border border-zinc-800 rounded-lg hover:bg-zinc-800 transition-colors"
-          >
-            <Github size={20} />
-            <span>View Source Code</span>
-          </a>
-        </motion.div>
-
         {/* Technologies */}
         <motion.div
           initial={{ y: 20, opacity: 0 }}
@@ -275,28 +248,8 @@ export function ProjectDetail({ project, onClose }: ProjectDetailProps) {
         >
           <h3 className="text-2xl md:text-3xl mb-4">Interested in this project?</h3>
           <p className="text-zinc-400 mb-8 max-w-2xl mx-auto">
-            Check out the live demo or explore the source code to see how it was built.
+            Reach out if you would like a walkthrough of the architecture and implementation.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href={project.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-8 py-3 bg-white text-black rounded-lg hover:bg-zinc-200 transition-colors"
-            >
-              <ExternalLink size={20} />
-              <span>View Live Demo</span>
-            </a>
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-8 py-3 bg-zinc-800 border border-zinc-700 rounded-lg hover:bg-zinc-700 transition-colors"
-            >
-              <Github size={20} />
-              <span>View on GitHub</span>
-            </a>
-          </div>
         </motion.div>
 
         {/* Back to Projects */}

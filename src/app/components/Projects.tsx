@@ -1,7 +1,5 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ExternalLink, Github, Filter } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import { projects, Project } from '../data/projects';
 import { AnimatedBackground } from './AnimatedBackground';
 import { ImageWithFallback } from './figma/ImageWithFallback';
@@ -217,19 +215,8 @@ export function Projects({ onProjectClick }: ProjectsProps) {
                     )}
                   </div>
 
-                  <div className="flex items-center gap-4" style={{ gap: '16px' }}>
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors"
-                      style={{ gap: '8px', fontSize: '14px', transitionDuration: '0.3s', transitionTimingFunction: 'ease-in-out' }}
-                    >
-                      <Github size={18} />
-                      <span>Code</span>
-                    </a>
-                    <span className="ml-auto text-sm text-zinc-500" style={{ fontSize: '14px' }}>View details →</span>
+                  <div className="flex items-center justify-end" style={{ gap: '16px' }}>
+                    <span className="text-sm text-zinc-500" style={{ fontSize: '14px' }}>View details →</span>
                   </div>
                 </div>
               </motion.div>
