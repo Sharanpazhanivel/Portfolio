@@ -5,7 +5,7 @@ import { AnimatedBackground } from './AnimatedBackground';
 const experiences = [
   {
     id: 1,
-    title: 'Advanced Application Engineering Analyst',
+    title: 'Software Engineer (Data & AI)',
     company: 'Accenture',
     location: 'Mumbai, India',
     period: 'Aug 2022 – Jul 2024',
@@ -39,6 +39,25 @@ const experiences = [
         title: 'Collaboration',
         achievements: [
           'Collaborated with cross-functional stakeholders to deliver scalable, production-ready software solutions',
+        ],
+      },
+    ],
+  },
+  {
+    id: 2,
+    title: 'Data Scientist Intern',
+    company: 'Perfect Computer Services',
+    location: 'Chennai, India',
+    period: 'Jan 2020 - Dec 2021',
+    description:
+      'Built and evaluated machine learning solutions on large datasets, improving data quality and predictive performance through robust preprocessing and feature engineering.',
+    sections: [
+      {
+        title: 'Key Contributions',
+        achievements: [
+          'Developed and evaluated machine learning models using Python and Scikit-learn, improving prediction accuracy through feature engineering and hyperparameter tuning',
+          'Conducted exploratory data analysis (EDA) on large datasets using Pandas, NumPy, and SQL to identify trends and insights',
+          'Preprocessed datasets by handling missing values, outliers, and categorical encoding to improve data quality and model performance',
         ],
       },
     ],
